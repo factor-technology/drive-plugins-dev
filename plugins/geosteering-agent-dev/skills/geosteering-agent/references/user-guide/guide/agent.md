@@ -15,7 +15,9 @@ Nothing installs on your machine and there is no token to paste. The first use o
 
 ### Claude
 
-Factor Drive is listed in Anthropic's connector directory, and the listing carries the connector and the skills together. Open [Factor Drive in the directory](https://claude.ai/customize/connectors/id/factor-drive) (or go to **Customize → Connectors** and search for *Factor Drive*), click **Connect**, and allow it in the browser window that opens.
+The quickest way in is **Use Claude** in the Projects page sidebar. That page gives examples of what to ask, links to the Claude plans in case you have no Claude account (the Free plan gives good results with Factor Drive), and has a button that opens the Factor Drive plugin in Claude, where you install it.
+
+You can also install it from inside Claude. Factor Drive is listed in Anthropic's connector directory, and the listing carries the connector and the skills together. Open [Factor Drive in the directory](https://claude.ai/customize/connectors/id/factor-drive) (or go to **Customize → Connectors** and search for *Factor Drive*), click **Connect**, and allow it in the browser window that opens.
 
 On Claude for Teams or Enterprise, an organization owner may first have to enable Factor Drive for the organization under **Organization settings → Connectors**; members then connect it as above.
 
