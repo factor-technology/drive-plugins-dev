@@ -56,10 +56,6 @@ At the right of each row:
 
 **Create project** opens the new project's Setup tab. The page also lists what you'll need.
 
-::: tip Free trial
-A free-trial account gets one project, in its own scope, with 20 runs and 20 alignments over 72 hours. Contact support@factor.technology to upgrade.
-:::
-
 ## The sidebar
 
 The left sidebar is the application's main navigation: **Add Project** (the New project page), **Import** (restore a project from a native archive — see [Import and Export](./import-export.md)), your account (see [Account and Notifications](../admin/account.md)), **Groups** (see [Sharing and Permissions](../admin/permissions.md)), **API** (the REST API reference), **Help** (this guide), **Use Claude**, marked *Recommended* (how to start working on your projects from Claude; see [The Geosteering Agent](./agent.md)), a theme toggle (light / auto / dark), **Logout**, and the version number, which links to the release notes.
