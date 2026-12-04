@@ -1,7 +1,7 @@
 source: drive-app/agent/skill (the public stub; its references are served by the Drive connector)
-source_commit: db2b4215c87094838439e61cdafafaf8806a8bb4
-source_commit_short: db2b4215c870
-source_commit_date: 2026-12-01T12:32:53-06:00
-skill_version: 0.5.91
-built_at: 2026-12-01T12:32:53-06:00
+source_commit: f41b5b9f155258176702879de237f40aed65ed37
+source_commit_short: f41b5b9f1552
+source_commit_date: 2026-12-04T08:19:09-06:00
+skill_version: 0.5.92
+built_at: 2026-12-04T08:19:09-06:00
 built_from_workspace_dirty: false
