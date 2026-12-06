@@ -7,7 +7,7 @@ Factor Drive ships a geosteering agent that works inside the AI assistant you al
 It has two parts:
 
 - **The connector** carries the tools. It is served by Drive itself at your Drive host with `/mcp` appended (for the production service, `https://drive.factor.technology/mcp`). Every host uses it, and it also tells the assistant Drive's conventions when it connects, so the agent behaves sensibly on hosts that have no notion of a skill.
-- **The skill** carries the fuller guidance and the `/geosteering-agent` and `/cross-section-setup` commands. It is delivered as a plugin on Claude hosts. Other hosts do without it; the connector alone is enough.
+- **The skill** carries the fuller guidance and the `/geosteering-agent` and `/cross-section-setup` commands. It is delivered as a plugin on Claude hosts and in the ChatGPT desktop app. Other hosts, ChatGPT in a browser among them, do without it; the connector alone is enough.
 
 Nothing installs on your machine and there is no token to paste. The first use opens your browser to sign in to Drive and approve the permissions, so the agent can do exactly what you can do in the application, on exactly the projects you can see.
 
@@ -27,11 +27,42 @@ Optionally, on the factor-drive connector set its two tool-permission groups —
 
 ### ChatGPT
 
-ChatGPT takes the connector but not the skill, so there are no slash commands; ask in plain language and the agent works the same way.
+The quickest way in is **Use ChatGPT** in the Projects page sidebar. That page gives examples of what to ask, links to the ChatGPT plans in case you have no ChatGPT account (the Free plan gives good results with Factor Drive), and has the steps below with the values to copy.
 
-1. Install **Factor Drive** from the ChatGPT app directory.
-2. Sign in to Drive in the browser window that opens and allow the permissions.
-3. In a conversation, enable **Factor Drive** from the tools menu (the **+** button) and ask away.
+You add Factor Drive to ChatGPT in a browser; nothing installs on your computer. If you have neither a Claude account nor a ChatGPT account yet, Claude is the easier way to start: you install the plugin there with one button.
+
+1. Open [Plugins](https://chatgpt.com/plugins) in ChatGPT. Select **Add**, then **Add custom MCP server**.
+2. In **Name**, enter `Factor Drive`. In **Server URL**, enter `https://drive.factor.technology/mcp`.
+3. Select **I understand and want to continue**, then **Create as a plugin**.
+4. Sign in to Drive when ChatGPT asks, and allow the permissions.
+
+Then start a new chat, type @, select Factor Drive, and ask in plain language. If @ does not list Factor Drive, open **Plugins** again and select **+** beside Factor Drive on the **Personal** tab.
+
+If the **Add** menu has no **Add custom MCP server**:
+
+- On an account you signed up for yourself, your ChatGPT plan does not include custom MCP servers.
+- On an account from your company or school, ask the ChatGPT workspace admin to add Factor Drive with these steps and OpenAI's [instructions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+#### Advanced: the plugin in the ChatGPT desktop app
+
+The Factor Drive plugin adds the skills to the tools above. It runs only in the [ChatGPT desktop app](https://chatgpt.com/download), and the desktop app needs [Git](https://git-scm.com/downloads) on your computer: install both first.
+
+On an account you signed up for yourself:
+
+1. In the ChatGPT desktop app, open **Plugins**, select **Add**, then **Add a marketplace**. ChatGPT in a browser does not have **Add a marketplace**.
+2. In **Source**, enter `factor-technology/drive-plugins`, and select **Add marketplace**.
+3. Find **geosteering-agent**, the plugin from the **factor-drive** marketplace, and select **Install plugin**.
+4. Sign in to Drive when ChatGPT asks, and allow the permissions.
+
+Then start a new chat in **Work** or **Codex** and ask in plain language. The ChatGPT Free plan limits how much you can use Work and Codex. If the app reports *Failed to add marketplace*, install Git, restart the desktop app, and add the marketplace again.
+
+On an account from your company or school, a ChatGPT workspace admin imports the marketplace for the whole workspace:
+
+1. In the [Admin Console](https://admin.openai.com), open **Plugins**, select **Add**, then **Import marketplace**.
+2. In **Source**, enter `https://github.com/factor-technology/drive-plugins`, select **Import marketplace**, and authorize GitHub when ChatGPT asks.
+3. Set the **Installation policy** of **geosteering-agent** to **Available** or **Installed**.
+
+Members then install **geosteering-agent** from **Plugins** in the ChatGPT desktop app. OpenAI's [instructions for admins](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github) have more. ChatGPT has no slash commands for the skills.
 
 ### Other hosts
 
