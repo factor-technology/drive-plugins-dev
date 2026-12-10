@@ -8,7 +8,7 @@ The Profile tab is Drive's main working view: an interactive cross section of th
 
 ### Scene
 
-Overall display: the **Lateral Domain** (MD, VS, or MAPD along the horizontal axis), toggles for the active log, type log, correlations, cursor info, legend and the project name (under the name, the project's well; with Write access to the well, the pencil beside it renames the well for every project that uses it), and the **Depth axis** — **TVDSS**, **TVDTL** (type-log TVD), or **TVD** (see [depth frames](./concepts.md#depth-frames)).
+Overall display: the **Lateral Domain** (MD, VS, or MAPD along the horizontal axis), toggles for the active log, type log, correlations, cursor info, legend, project name and well name, and the **Depth axis** — **TVDSS**, **TVDTL** (type-log TVD), or **TVD** (see [depth frames](./concepts.md#depth-frames)). The **well name** toggle is off at first; it shows the project's well in a box beside the project name. To rename the well, use the [Active Well](./setup/active-well.md) step of Setup. The browser keeps both name toggles with the pane's other settings.
 
 ### Components
 

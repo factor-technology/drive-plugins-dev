@@ -18,8 +18,10 @@ Overall display frame.
   **type log** (the vertical track at the left edge), **correlations**,
   **cursor info** (a floating readout box — turn OFF for screenshots),
   **legend** (line-style key — OFF for screenshots unless the audience
-  needs it), **name** (the project name card in the corner — usually ON, it
-  labels the image).
+  needs it), **project name** (the project name card in the corner —
+  usually ON, it labels the image), **well name** (a second card beside it
+  naming the project's well — OFF by default; turn it ON when the well's
+  name differs from the project's and the audience needs it).
 - **DEPTH AXIS** radios: `TVDSS` (subsea, negative below sea level — the
   frame the computed structure lives in) / `TVDTL` (type log TVD — the pilot
   well's own depth, positive down, the frame formation tops are entered in) /

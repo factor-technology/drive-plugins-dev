@@ -346,10 +346,10 @@ canvas, so check your choice on screen rather than assuming.
 if defined. Horizon extension off unless the conversation is about what lies
 ahead.
 
-**Scene pane:** active log, type log, correlations and name on; **cursor info
-and legend off** — they add boxes that photograph badly. Depth axis TVDSS
-unless the user works in another frame. Lateral domain MD unless they ask
-for VS.
+**Scene pane:** active log, type log, correlations and project name on;
+**cursor info and legend off** — they add boxes that photograph badly.
+Depth axis TVDSS unless the user works in another frame. Lateral domain MD
+unless they ask for VS.
 
 ### Adapting to the well's state
 
