@@ -2,7 +2,7 @@
 
 # Troubleshooting and Tuning
 
-Job parameters are tolerances, and they interact. The guidance here maps common symptoms to the knobs worth considering — as options with tradeoffs, not guaranteed fixes. Change one thing at a time, and prefer cheap experiments: a [cloned project](./projects-page.md#per-row-actions), or a bounded [compute range](./setup/run-job.md#compute-range).
+Job parameters are tolerances, and they interact. The guidance here maps common symptoms to the parameters to consider, as options with tradeoffs, not guaranteed fixes. Change one thing at a time, and prefer cheap experiments: a [cloned project](./projects-page.md#per-row-actions), or a bounded [compute range](./setup/run-job.md#compute-range).
 
 ## Symptoms
 
@@ -32,7 +32,7 @@ The data supports two stories that part ways at that depth. A fault near the div
 
 ### Run fails with out-of-memory or timeout
 
-This — and only this — is the signal to raise the [Executor](./setup/run-job.md#other-settings) tier, or alternatively to reduce cost: coarser **Depth Resolution** / **MD Interval**, more aggressive **Prune**, or a smaller **Dip Tolerance**. A generic runtime error is not an out-of-memory signal.
+Only this failure is the signal to raise the [Executor](./setup/run-job.md#other-settings) tier, or alternatively to reduce cost: coarser **Depth Resolution** / **MD Interval**, more aggressive **Prune**, or a smaller **Dip Tolerance**. A generic runtime error is not an out-of-memory signal.
 
 ### Run is disabled while Automatic runs are on
 
@@ -45,5 +45,5 @@ With [Automatic runs](./setup/run-job.md#automatic-runs) on, a banner at the top
 ## When you change things
 
 - **Fit parameters** invalidate computed state: follow with **Reset and Run**.
-- Tuning changes applied to the whole well also require **Reset and Run** — a plain Extend only applies them ahead of the virtual pointer.
+- Tuning changes applied to the whole well also require **Reset and Run** — a plain Extend applies them only from where the last job stopped.
 - **Dip Tolerance** and **Prune** trade answer fidelity against memory and time; move them one step at a time.

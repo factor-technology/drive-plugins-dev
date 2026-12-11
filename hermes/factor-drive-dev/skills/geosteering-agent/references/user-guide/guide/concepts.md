@@ -6,13 +6,13 @@ This page defines the terms Drive uses. The definitions are precise; several dif
 
 ## Wells and logs
 
-**Active well.** The well currently being geosteered. It carries a measured **trajectory** (surveys: MD, inclination, azimuth — growing as drilling progresses), a growing LWD **active log** (gamma ray, in the well's own measured-depth frame), an optional **well plan** (the intended path — a visual aid only, not used in the computation), and one data source that brings its data in. Several projects can use one well, each an interpretation of it with its own optional set of **ignore ranges** (MD intervals excised from the computation, for example around a tool malfunction).
+**Active well.** The well currently being geosteered. It has a measured **trajectory** (surveys: MD, inclination, azimuth; growing as drilling progresses), a growing LWD **active log** (gamma ray, in the well's own measured-depth frame), an optional **well plan** (the intended path: a visual aid only, not used in the computation), and a data source that supplies its data. Several projects can use the same well, each an interpretation of it with its own optional set of **ignore ranges** (MD intervals excised from the computation, for example around a tool malfunction).
 
-**Pilot well** (also called an offset well). A reference well whose vertical gamma-ray log serves as the **type log** the computation matches against. Each pilot carries a vertical gamma log, formation tops, and the MD range of the lateral over which it applies. Every project has at least one pilot; the first starts at MD 0 and defines the project's depth frame. Pilot logs are stored vertically, in the pilot's own TVD (positive, measured down) — if the source well was deviated, Drive straightens the log at upload time using a trajectory you supply, then discards that trajectory.
+**Pilot well** (also called an offset well). A reference well whose vertical gamma-ray log serves as the **type log** the computation matches against. Each pilot has a vertical gamma log, formation tops, and the MD range of the lateral over which it applies. Every project has at least one pilot; the first starts at MD 0 and defines the project's depth frame. Pilot logs are stored vertically, in the pilot's own TVD (positive, measured down) — if the source well was deviated, Drive straightens the log at upload time using a trajectory you supply, then discards that trajectory.
 
 **Formation tops (markers).** Named depth picks on a pilot well, each with a color. You enter them in **type-log TVD (TVDTL)** — positive feet (or meters), measured down.
 
-**Top of target (ToT).** One formation top is designated the target. This is a project-level setting (the *Target* checkbox in the Formation Tops grid), and it names the single horizon the computation solves for. Drive models only the top of the target — there is no base-of-target concept in the computation.
+**Top of target (ToT).** One formation top is designated the target. This is a project-level setting (the *Target* checkbox in the Formation Tops grid), and it selects the horizon the computation solves for. Drive models only the top of the target — there is no base-of-target concept in the computation.
 
 ## Depth frames
 
@@ -22,10 +22,10 @@ Drive works in two depth frames, and the cross section can display three depth a
 - **TVDSS** — true vertical depth subsea, the shared frame of the active well's trajectory and the computed structure. Negative values are below sea level.
 - **TVD** — the active well's own vertical depth, positive down: the active well's reference elevation minus TVDSS.
 
-Pilot wells carry no reference elevation. The **Depth Datum (TVDSS)** fit parameter (see [Align Logs](./setup/align-logs.md)) is the single bridge between the frames: it is the TVDSS of the pilot's depth zero (TVDSS = datum − TVDTL), carrying the type log into the active well's depth frame.
+Pilot wells have no reference elevation. The **Depth Datum (TVDSS)** fit parameter (see [Align Logs](./setup/align-logs.md)) is the bridge between the frames: it is the TVDSS of the pilot's depth zero (TVDSS = datum − TVDTL), which places the type log in the active well's depth frame.
 
 ::: tip Datum elevation
-Enter the active well's reference elevation to work in subsea depths, which line up with regional structure maps and TVDSS-referenced interpretations. Without it (0), depths read below the rig (TVD).
+Enter the active well's reference elevation to work in subsea depths, which line up with regional structure maps and TVDSS-referenced interpretations. Without it (0), depths are measured below the rig (TVD).
 :::
 
 ## Multiple pilot wells
@@ -48,7 +48,7 @@ Between adjacent pilots Drive builds an interpolated type log by warping each la
 
 ## The job
 
-A project is not one computation — it is a series of jobs over time, one per data extension. Drive keeps prior job state, so when the well's survey and log grow, a run **extends** the interpretation incrementally from where it left off. **Reset** (on the Run Job step) discards the computed state (keeping your data and settings) so the next run recomputes the whole well; this is required after edits that invalidate prior state, notably changes to fit parameters. See [Run Job](./setup/run-job.md).
+A project is a series of jobs over time, one per data extension. Drive keeps prior job state, so when the well's survey and log grow, a run **extends** the interpretation incrementally from where it left off. **Reset** (on the Run Job step) discards the computed state (keeping your data and settings) so the next run recomputes the whole well; this is required after edits that invalidate prior state, notably changes to fit parameters. See [Run Job](./setup/run-job.md).
 
 ## Interpretations
 

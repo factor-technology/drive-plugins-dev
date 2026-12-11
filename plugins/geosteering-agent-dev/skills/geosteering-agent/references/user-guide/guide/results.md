@@ -2,7 +2,7 @@
 
 # Understanding the Results
 
-A job run produces three related outputs. Reading them together — not just the single best line — is what distinguishes Drive from deterministic geosteering tools.
+A job run produces three related outputs, which are meant to be read together. A deterministic geosteering tool gives only the single best line.
 
 ## The MPE
 
@@ -12,17 +12,17 @@ The MPE depth at each MD is the top of the **target geologic structure** — not
 
 ## The alternatives
 
-After every run the server also **auto-picks** alternative structure traces from the marginals. Each is a complete, coherent trace, and they are grouped by the peak of the last marginal each one ends in: **P1** is the peak carrying the most probability mass, **P2** the next, and so on. The Profile tab lists them under the MPE in Interpretations → Computed, each group tagged P1, P2, … beside its rows and its lead horizon labeled with its terminal depth and its share of the last marginal; see [The Cross Section](./profile.md#interpretations).
+After every run the server also **auto-picks** alternative structure traces from the marginals. Each is a complete, coherent trace, and they are grouped by the peak of the last marginal each one ends in: **P1** is the peak with the most probability mass, **P2** the next, and so on. The Profile tab lists them under the MPE in Interpretations → Computed, each group tagged P1, P2, … beside its rows and its lead horizon labeled with its terminal depth and its share of the last marginal; see [The Cross Section](./profile.md#interpretations).
 
 How to read them:
 
 - If the groups cluster tightly around the MPE, the interpretation is robust — the data admits essentially one story.
-- If they form **two clusters**, the data genuinely supports two competing interpretations; look at where they diverge, and what (a fault? a dip change?) distinguishes them.
+- If they form **two clusters**, the data supports two competing interpretations; look at where they diverge, and what (a fault? a dip change?) distinguishes them.
 - Three or more scattered groups mean high ambiguity: treat any single line, including the MPE, with caution.
 
-A grey **P?** group collects traces that end in a lobe carrying under 0.1 % of the mass. When no trace can be threaded at all, the pane says so and counts the peaks of the last marginal that could not be followed back to the start of the well — a sign of a possible fault.
+A grey **P?** group collects traces that end in a lobe with under 0.1 % of the mass. When no trace can be threaded at all, the pane says so and counts the peaks of the last marginal that could not be followed back to the start of the well — a sign of a possible fault.
 
-The picks are anchored at the current end of the wellbore — each group ends at one peak of the last marginal, so together they span the plausible depths of the structure at the bit — which makes them directly useful for the "where is the bit relative to the target *right now*" question.
+The picks are anchored at the current end of the wellbore: each group ends at one peak of the last marginal, so together they span the plausible depths of the structure at the bit. That makes them directly useful for the "where is the bit relative to the target *right now*" question.
 
 ## Marginals
 
@@ -39,4 +39,4 @@ Two different questions call for two different readings of the output:
 
 ## Trusting the result
 
-A useful discipline when the computed interpretation says the well is persistently out of zone while the marginals stay sharp and the fit stays good: before concluding the well really is out of zone, re-examine the inputs — the marker pick, the alignment, the dip prior, a possible missed fault. The drilling team has independent evidence (ROP, gas shows, cuttings), and a sustained disagreement with them usually means one of the priors is wrong, not that everyone else is blind.
+A useful discipline when the computed interpretation says the well is persistently out of zone while the marginals stay sharp and the fit stays good: before concluding the well really is out of zone, re-examine the inputs — the marker pick, the alignment, the dip prior, a possible missed fault. The drilling team has independent evidence (ROP, gas shows, cuttings), and a sustained disagreement with them usually means one of the priors is wrong, not that the drilling team is.

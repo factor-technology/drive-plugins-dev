@@ -19,7 +19,7 @@ connector's server entry. Hosts that take plugins (Cowork, Claude Code) accept
 the file directly.
 
 It is built per backend, because the URL is baked in — `geosteering-agent-<v>`
-is production, `geosteering-agent-dev-<v>` is dev, and the dev one carries a
+is production, `geosteering-agent-dev-<v>` is dev, and the dev one has a
 distinct plugin name so both can be installed at once. Hand a customer the
 production file. Build both with `yarn workspace agent build:plugin`.
 
@@ -86,7 +86,7 @@ Two notes worth knowing:
   `create_upload` (the staged large-file send).
 
 **Deliberately absent** — the catalog runs inside the Drive server, shared by
-every user, so it carries no filesystem readers and no raw HTTP escape hatch:
+every user, so it has no filesystem readers and no raw HTTP escape hatch:
 
 - No local-file tools, and no tool takes a path: a path would name the Drive
   server's own disk. A large LAS comes in through `create_upload` plus a send

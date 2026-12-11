@@ -3,12 +3,12 @@ name: geosteering-agent
 description: "Use when acting as the Factor Drive geosteering copilot: reading and judging job results (marginals, MPE, the auto-picked horizons, whether the well is in the target), setting up or changing a Drive project (pilot wells and type logs, formation markers, the active well's survey and logs, alignment, dip, faults, job parameters, WITSML, reruns and resets), tuning a run, or answering how Drive works, including what a free account may do and how many free resteers are left. Also use when the type log correlates poorly with the lateral, or when the user wants to derive a type log from the well itself. Its guidance is read from the Factor Drive connector, which must be connected."
 license: LicenseRef-Factor-Technology
 metadata:
-  version: "0.5.97"
+  version: "0.5.98"
   author: "Factor Technology"
   tags: "geosteering, drive, agent, petroleum, interpretation"
-  source_commit: "f56d34c1ef464af0c973151c7f5a00321366c986"
-  source_commit_date: "2026-12-10T09:12:25-06:00"
-  built_at: "2026-12-10T09:12:25-06:00"
+  source_commit: "7f3ba6b75a03e688aa81e57aa17fb1db0e5df1a1"
+  source_commit_date: "2026-12-11T13:36:54-06:00"
+  built_at: "2026-12-11T13:36:54-06:00"
 ---
 
 # Geosteering Agent (Factor Drive)
@@ -26,7 +26,7 @@ sign-in, so it is always the guidance that matches the tools the connector
 serves.
 
 > **Provenance:** this bundle was generated from drive-app commit
-> `f56d34c1ef46` (2026-12-10T09:12:25-06:00). See `VERSION`.
+> `7f3ba6b75a03` (2026-12-11T13:36:54-06:00). See `VERSION`.
 
 ## When to Use
 
@@ -81,7 +81,7 @@ no Drive project behind it.
 These ship with the skill. Pull one in only for the situation it covers:
 
 - **`references/installing-drive-mcp.md`** — setup walkthrough for the Drive
-  connector: adding it by hand, or installing the plugin that carries it.
+  connector: adding it by hand, or installing the plugin that includes it.
 - **`references/user-guide/`** — the end-user & admin User Guide, the same
   pages published at `/help/` on the Drive host. Load the relevant page when
   the geologist asks a UI how-to the references don't cover: Projects-page
@@ -106,6 +106,6 @@ runs the authorization flow on the first tool call and the user approves
 Factor Drive there. A tool you expected and cannot see is the shape of the
 catalog, not a broken install.
 
-This skill supersedes the in-protocol guidance the server carries for hosts
+This skill supersedes the in-protocol guidance the server gives to hosts
 with no skill mechanism: the connect-time instructions and `get_guidance` are a
 compressed subset of the references above. Don't call `get_guidance`.

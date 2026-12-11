@@ -14,10 +14,10 @@ The **Pilot Log Ranges** grid shows one column per pilot well, each starting at 
 - **Add Range…** opens the same dialog as *Add Pilot Range*, with a **Start MD** field for the new range.
 - **Delete** removes a range; the first range cannot be deleted. A range with no log of its own is ignored by the computation.
 
-The dialog takes everything in one place. Its **Upload** button stays disabled, with a hint naming what is still missing, until the dialog is complete, so a log cannot go in without its survey, nor a survey without its log.
+The dialog collects everything in one place. Its **Upload** button stays disabled, with a hint that says what is still missing, until the dialog is complete, so a log cannot go in without its survey, nor a survey without its log.
 
 - **Pilot log (LAS).** Choose the LAS file. The first channel is taken as measured depth. Pick the **gamma-ray curve** from the list that appears; Drive preselects the curve the project used last, or the one gamma-ray-looking mnemonic.
-- **Well path.** Leave **Vertical well** selected when the LAS depth index is already true vertical depth. Choose **Deviated well** when the log came from a deviated hole: the survey CSV picker and its column designation appear right below, and Upload waits until the MD, inclination and azimuth columns are designated. Drive straightens the log once at upload and does not keep the survey.
+- **Well path.** Leave **Vertical well** selected when the LAS depth index is already true vertical depth. Choose **Deviated well** when the log came from a deviated hole: the control for choosing the survey CSV and its column designation appear right below, and Upload waits until the MD, inclination and azimuth columns are designated. Drive straightens the log once at upload and does not keep the survey.
 
 A pilot uploaded as deviated remembers that. When you later **Replace LAS…** on it, the dialog opens on **Deviated well** and asks for the survey again, since only the straightened log was kept.
 
@@ -25,7 +25,7 @@ Pilot wells have no reference elevation — the stored log is in plain type-log 
 
 ## Formation tops
 
-The **Formation Tops** grid holds the named tops for every pilot:
+The **Formation Tops** grid lists the named tops for every pilot:
 
 | Column | Meaning |
 |---|---|

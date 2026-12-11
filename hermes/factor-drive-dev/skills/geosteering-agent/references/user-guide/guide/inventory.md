@@ -4,7 +4,7 @@
 
 The Inventory tab lists the project's data objects and lets you inspect and download each one.
 
-The left column lists what the project holds; an item appears once it has data:
+The left column lists what the project contains; an item appears once it has data:
 
 - **Active Log** — the LWD gamma log as loaded.
 - **Measured Trajectory** — the surveys.

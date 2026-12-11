@@ -2,7 +2,7 @@
 
 # Projects List
 
-The Projects page is Factor Drive's landing page: every project you can read, in one table.
+The Projects page is where Factor Drive opens: a table of the projects you can read.
 
 ## The table
 
@@ -10,13 +10,13 @@ The Projects page is Factor Drive's landing page: every project you can read, in
 |---|---|
 | **Name** | Two links: the cross-section icon opens the project's Profile view directly; the name opens the project's Setup tab. |
 | **Well** | The well the project uses, with its owner in brackets when that differs from the project's owner, and a count when more than one project uses the well. |
-| **Owner** | The scope the project lives in — a user or a group. |
+| **Owner** | The scope the project belongs to — a user or a group. |
 | **Depth** | Total depth of the active well. |
 | **Last** | Most recent activity on the project. |
 | **Run Time** | Duration of the latest job run. |
 | **Status** | Latest job status. |
 
-All columns sort; click a header. The footer shows the total count, a page-size selector (25/50/100), and pagination. The list refreshes itself every minute.
+All columns sort; click a header. Below the table are the total count, the page size (25, 50 or 100) and the page controls. The list refreshes itself every minute.
 
 ## Filtering
 
@@ -38,7 +38,7 @@ You can also ask the agent: "my projects that errored this week" uses the same f
 
 At the right of each row:
 
-- **Clone** — copies the project into a new name (*name*-clone by default) and owner of your choice: settings, pilot wells, logs, markers, prior structure, interpretations, notes, background image, and your view settings for the cross section. Not copied: the target line, notification choices, project members, and Automatic runs. Computed results are not copied, so the clone starts *un-run*, with Automatic runs off; on the original's well it keeps that well's data source, and on a new well it starts at manual file upload. The clone uses the same well as the original and shares its survey, gamma log and well plan: nothing is copied, and a change to them there changes them for both. Give it a new well name to start on an empty well instead; you then load its survey and gamma log, and the original's interpretations stay behind. A clone onto a new well also leaves behind First MD to Compute, the VS azimuth and the log alignment, so align the logs there before the first run. Cloning is the recommended way to experiment with parameter changes without disturbing a live project.
+- **Clone** — copies the project into a new name (*name*-clone by default) and owner of your choice: settings, pilot wells, logs, markers, prior structure, interpretations, notes, background image, and your view settings for the cross section. Not copied: the target line, notification choices, project members, and Automatic runs. Computed results are not copied, so the clone starts *un-run*, with Automatic runs off; on the original's well it keeps that well's data source, and on a new well it starts at manual file upload. The clone uses the same well as the original and shares its survey, gamma log and well plan: they are not copied, and a change to them there changes them for both. Give it a new well name to start on an empty well instead; you then load its survey and gamma log, and the original's interpretations stay behind. A clone onto a new well also leaves behind First MD to Compute, the VS azimuth and the log alignment, so align the logs there before the first run. Cloning is the recommended way to experiment with parameter changes without disturbing a live project.
 - **Project members** — opens the access-control dialog, where you add or remove users and set their permission level. Requires ADMIN permission on the project; see [Sharing and Permissions](../admin/permissions.md).
 - **Delete** — permanently deletes the project after confirmation. Requires WRITE permission. If other projects use the project's well, the well, its data and its data source stay. If it is the only project on its well, deleting it will also permanently delete the well's survey, gamma log, well plan and data source, which needs WRITE on the well.
 
@@ -58,4 +58,4 @@ At the right of each row:
 
 ## The sidebar
 
-The left sidebar is the application's main navigation: **Add Project** (the New project page), **Import** (restore a project from a native archive — see [Import and Export](./import-export.md)), your account (see [Account and Notifications](../admin/account.md)), **Groups** (see [Sharing and Permissions](../admin/permissions.md)), **API** (the REST API reference), **Help** (this guide), **Support** (office hours, and the links to email Factor Technology support), **Use Claude** and **Use ChatGPT**, together marked *Recommended* (how to start working on your projects from each assistant; see [The Geosteering Agent](./agent.md)), a theme toggle (light / auto / dark), **Logout**, and the version number, which links to the release notes.
+The left sidebar is the application's main navigation: **Add Project** (the New project page), **Import** (restore a project from a native archive — see [Import and Export](./import-export.md)), your account (see [Account and Notifications](../admin/account.md)), **Groups** (see [Sharing and Permissions](../admin/permissions.md)), **API** (the REST API reference), **Help** (this guide), **Support** (office hours, and the links to email Factor Technology support), **Use Claude** and **Use ChatGPT**, together marked *Recommended* (how to start working on your projects from each assistant; see [The Geosteering Agent](./agent.md)), a **Theme** button (light / auto / dark), **Logout**, and the version number, which links to the release notes.

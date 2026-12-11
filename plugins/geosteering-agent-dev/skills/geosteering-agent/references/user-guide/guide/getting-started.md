@@ -7,14 +7,14 @@ This walkthrough takes a new project from creation to a computed interpretation.
 ## What you need
 
 - A **pilot (offset) well log** as a LAS file containing a gamma-ray curve, plus the formation top depths for that well.
-- The **active well's trajectory** (a CSV with MD, inclination, azimuth) and its **LWD gamma log** (LAS) — or a WITSML server that publishes them, or a data provider who can email them (email also accepts Excel trajectories).
+- The **active well's trajectory** (a CSV with MD, inclination, azimuth) and its **LWD gamma log** (LAS) — or a WITSML server that publishes them, or an MWD provider who can email them (email also accepts Excel trajectories).
 - The **vertical-section azimuth** and a rough idea of the formation dip (or a prior structure).
 
 ## 1 · Create the project
 
-On the [Projects page](./projects-page.md), choose **Add Project**. On the New project page pick an owner (yourself, or a group you can write to), a unique name, an optional description, and the **Spatial Measurements** unit (feet or meters), then press **Create project**. The new project opens on its Setup tab.
+On the [Projects page](./projects-page.md), choose **Add Project**. On the New project page pick an owner (yourself, or a group you can write to), a unique name, an optional description, and the **Spatial Measurements** unit (feet or meters), then press **Create project**. The new project will open on its Setup tab.
 
-The Setup tab guides you through the six stages below; the All options link under each stage's title opens the full panel described here, and **Back to the guide**, in the same place, returns to the questions. The **Guided | All options** control at the top of the Setup rail opens every stage on its full panel.
+The Setup tab guides you through the six stages below; the All options link under each stage's title opens the full panel described here, and **Back to the guide**, in the same place, returns to the questions. The **Guided | All options** control above the list of stages opens every stage on its full panel.
 
 ## 2 · Pilot well
 
@@ -34,7 +34,7 @@ In [Setup step 3](./setup/dip-azimuth.md), accept or set the **VS Azimuth**, the
 
 ## 5 · Align logs
 
-In [Setup step 4](./setup/align-logs.md), press **Auto-align Logs**. Drive finds the depth datum (and gamma scale/offset) that best maps the pilot log onto the active log, corroborated across multiple depth windows, and sets the first MD to compute. Review the result visually — alignment is the calibration everything else rests on. You can also set the fit parameters by hand.
+In [Setup step 4](./setup/align-logs.md), press **Auto-align Logs**. Drive will find the depth datum (and gamma scale/offset) that best maps the pilot log onto the active log, corroborated across multiple depth windows, and will set the first MD to compute. Review the result visually — alignment is the calibration everything else depends on. You can also set the fit parameters by hand.
 
 ## 6 · Job parameters
 
@@ -42,7 +42,7 @@ In [Setup step 4](./setup/align-logs.md), press **Auto-align Logs**. Drive finds
 
 ## 7 · Run
 
-In [Setup step 6](./setup/run-job.md), check the readiness message above the buttons, then press **Run**. Drive navigates to the Profile tab and shows progress in the tab bar. When the job finishes, the computed interpretation appears on the cross section.
+In [Setup step 6](./setup/run-job.md), check the readiness message above the buttons, then press **Run**. Drive will open the Profile tab and show progress in the tab bar. When the job finishes, the computed interpretation will appear on the cross section.
 
 ## 8 · Read the results
 

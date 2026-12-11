@@ -18,11 +18,11 @@ Choose between two peer forms of the dip prior:
 
 ### Apparent dip
 
-Piecewise-constant dip per MD range. Enter the dip in the directional-drilling convention: **90° is horizontal**; a bed dipping ~2° toward the toe reads as ~88° or ~92° depending on direction. Typical horizontal-play targets fall between roughly 70° and 110°.
+Piecewise-constant dip per MD range. Enter the dip in the directional-drilling convention: **90° is horizontal**; a bed dipping ~2° toward the toe is entered as ~88° or ~92° depending on direction. Typical horizontal-play targets fall between roughly 70° and 110°.
 
 The **Apparent Dip & Curvature** grid has one column per MD range. With one range, **Add range to vary laterally** splits it; with several, **Split Range** asks for the MD to split at (the new range copies the settings of the one it splits) and **Delete Range** removes the selected range. A range's **Start MD** can also be edited in the grid; the first range always starts at MD 0. The single-range case — one dip for the whole well — is the common one.
 
-The grid also carries a **Curvature** row (° per 100 ft, or per 30 m), which bounds how fast dip may change laterally: **Unlimited**, or a tolerance from 15° down to 3°; see [Job Parameters](./job-parameters.md#per-range-parameters) for the details.
+The grid also has a **Curvature** row (° per 100 ft, or per 30 m), which bounds how fast dip may change laterally: **Unlimited**, or a tolerance from 15° down to 3°; see [Job Parameters](./job-parameters.md#per-range-parameters) for the details.
 
 ### Prior structure
 

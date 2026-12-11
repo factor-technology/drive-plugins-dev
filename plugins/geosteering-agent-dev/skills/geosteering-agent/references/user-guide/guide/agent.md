@@ -2,14 +2,14 @@
 
 # The Geosteering Agent for Claude, ChatGPT and Other Hosts
 
-Factor Drive ships a geosteering agent that works inside the AI assistant you already use: Claude (claude.ai, Claude Desktop, Claude Code, Cowork), ChatGPT, Microsoft Copilot, Hermes, or any other host that takes MCP connectors over HTTP. It gives the assistant the same operations the application exposes: reading a run's results, setting up and tuning a project, alignment, reruns and resets, WITSML, archives.
+Factor Drive ships a geosteering agent that works inside the AI assistant you already use: Claude (claude.ai, Claude Desktop, Claude Code, Cowork), ChatGPT, Microsoft Copilot, Hermes, or any other host that accepts MCP connectors over HTTP. It gives the assistant the same operations the application exposes: reading a run's results, setting up and tuning a project, alignment, reruns and resets, WITSML, archives.
 
 It has two parts:
 
-- **The connector** carries the tools. It is served by Drive itself at your Drive host with `/mcp` appended (for the production service, `https://drive.factor.technology/mcp`). Every host uses it, and it also tells the assistant Drive's conventions when it connects, so the agent behaves sensibly on hosts that have no notion of a skill.
-- **The skill** carries the fuller guidance and the `/geosteering-agent` and `/cross-section-setup` commands. It is delivered as a plugin on Claude hosts and in the ChatGPT desktop app. Other hosts, ChatGPT in a browser among them, do without it; the connector alone is enough.
+- **The connector** provides the tools. It is served by Drive itself at your Drive host with `/mcp` appended (for the production service, `https://drive.factor.technology/mcp`). Every host uses it, and it also tells the assistant Drive's conventions when it connects, so the agent behaves sensibly on hosts that have no notion of a skill.
+- **The skill** adds the fuller guidance and the `/geosteering-agent` and `/cross-section-setup` commands. It is delivered as a plugin on Claude hosts and in the ChatGPT desktop app. Other hosts, ChatGPT in a browser among them, do without it; the connector alone is enough.
 
-Nothing installs on your machine and there is no token to paste. The first use opens your browser to sign in to Drive and approve the permissions, so the agent can do exactly what you can do in the application, on exactly the projects you can see.
+You do not install anything on your machine, and there is no token to paste. The first use opens your browser to sign in to Drive and approve the permissions, so the agent can do exactly what you can do in the application, on exactly the projects you can see.
 
 ## Installing
 
@@ -17,7 +17,7 @@ Nothing installs on your machine and there is no token to paste. The first use o
 
 The quickest way in is **Use Claude** in the Projects page sidebar. That page gives examples of what to ask, links to the Claude plans in case you have no Claude account (the Free plan gives good results with Factor Drive), and has a button that opens the Factor Drive plugin in Claude, where you install it.
 
-You can also install it from inside Claude. Factor Drive is listed in Anthropic's connector directory, and the listing carries the connector and the skills together. Open [Factor Drive in the directory](https://claude.ai/customize/connectors/id/factor-drive) (or go to **Customize → Connectors** and search for *Factor Drive*), click **Connect**, and allow it in the browser window that opens.
+You can also install it from inside Claude. Factor Drive is listed in Anthropic's connector directory, and the listing includes the connector and the skills together. Open [Factor Drive in the directory](https://claude.ai/customize/connectors/id/factor-drive) (or go to **Customize → Connectors** and search for *Factor Drive*), click **Connect**, and allow it in the browser window that opens.
 
 On Claude for Teams or Enterprise, an organization owner may first have to enable Factor Drive for the organization under **Organization settings → Connectors**; members then connect it as above.
 
@@ -29,7 +29,7 @@ Optionally, on the factor-drive connector set its two tool-permission groups —
 
 The quickest way in is **Use ChatGPT** in the Projects page sidebar. That page gives examples of what to ask, links to the ChatGPT plans in case you have no ChatGPT account (the Free plan gives good results with Factor Drive), and has the steps below with the values to copy.
 
-You add Factor Drive to ChatGPT in a browser; nothing installs on your computer. If you have neither a Claude account nor a ChatGPT account yet, Claude is the easier way to start: you install the plugin there with one button.
+You add Factor Drive to ChatGPT in a browser; you do not install anything on your computer. If you have neither a Claude account nor a ChatGPT account yet, Claude is the easier way to start: you install the plugin there with one button.
 
 1. Open [Plugins](https://chatgpt.com/plugins) in ChatGPT. Select **Add**, then **Add custom MCP server**.
 2. In **Name**, enter `Factor Drive`. In **Server URL**, enter `https://drive.factor.technology/mcp`.
@@ -66,7 +66,7 @@ Members then install **geosteering-agent** from **Plugins** in the ChatGPT deskt
 
 ### Other hosts
 
-Any host that takes MCP connectors over HTTP (Microsoft Copilot, Hermes, Claude Code, …) can add the `/mcp` URL as a custom connector in its connector or integration settings. The host discovers the sign-in flow on its own; there is no client ID, secret, or callback to configure. Tools appear under the connector's name once you have signed in and allowed them.
+Any host that accepts MCP connectors over HTTP (Microsoft Copilot, Hermes, Claude Code, …) can add the `/mcp` URL as a custom connector in its connector or integration settings. The host discovers the sign-in flow on its own; there is no client ID, secret, or callback to configure. Tools appear under the connector's name once you have signed in and allowed them.
 
 ## Using it
 
@@ -74,6 +74,6 @@ Ask in plain language — *list my three most recent Factor Drive projects and t
 
 The agent reports a run in a sentence or two plus a link to the project's cross section, which shows the marginals better than prose. Edits that invalidate computed state — fit parameters, for example — are advisory: the agent explains the reset they cause and asks before applying them.
 
-Tools are grouped into read, write, run, and admin permissions. A call outside what you approved is refused with a message naming the missing permission; reconnect the connector and approve the fuller set.
+Tools are grouped into read, write, run, and admin permissions. A call outside what you approved is refused with a message that says which permission is missing; reconnect the connector and approve the fuller set.
 
 If every call fails as unauthorized, the sign-in expired or was revoked: reconnect the connector in the host's settings. There is no token to refresh by hand.
