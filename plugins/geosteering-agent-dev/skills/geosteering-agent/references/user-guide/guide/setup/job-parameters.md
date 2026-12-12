@@ -1,8 +1,17 @@
 <!-- published at /help/guide/setup/job-parameters.html on the Drive host -->
 
-# Step 5 · Job Parameters
+# Step 5 · Settings
 
 Job parameters are **tolerances** — bounds on how far the computation may deviate from your priors to explain the gamma data. They are not direct settings of the answer. They are also coupled: tightening one pushes unexplained signal onto another mechanism (tighten dip with faults enabled, and a fault may appear to explain what dip no longer can). Adjust one thing at a time, and see [Troubleshooting and Tuning](../troubleshooting.md) for symptom-driven guidance.
+
+## Guided questions
+
+- **Use the defaults** answers both questions below at once: no faults, and one set of settings for the whole lateral. It will not change any setting.
+- **Do you expect faults along this lateral?** **None** will leave **Expected faults** at 0. **Some** will set Expected faults to 10 on every range still at 0, and will move a project on the Small [executor](./run-job.md#other-settings) to Medium, because faults enlarge the computation. The guide then shows **Expected faults**, **Min fault throw**, **Max fault throw** and **Upward fault bias** for each range.
+- **Will settings change along the lateral?** **No, one set for the whole well** is the usual case. **Yes** will show the per-range grid below, with the dip rows, for you to split the lateral at the MDs where settings change; a common case is faults on only for a stretch of the lateral.
+- **Skip bad stretches of log** (optional): [ignored ranges](#ignored-ranges).
+
+With one set of settings, the guide does not show **Log Tolerance**, **Outlier Handling**, **Dip Tolerance** or **Prune**, and it never shows the global parameters. They keep their defaults unless you change them under All settings.
 
 ## Per-range parameters
 
@@ -18,7 +27,7 @@ The grid has one column per MD range (**Split Range** and **Delete Range** above
 | **Upward fault bias** | Prior on throw direction: 1 = all up toward the bit, 0 = all down, 0.5 = even. |
 | **Prune** | How aggressively low-probability outcomes are discarded, in dB. Less pruning (or *No pruning*) preserves fidelity at the cost of memory and time. |
 
-*Curvature* — how fast dip may change with lateral distance — is on the [Dip and Azimuth](./dip-azimuth.md) grid but belongs to the same family: **Unlimited** allows any bending; a tolerance forces smoother structure.
+*Curvature* — how fast dip may change with lateral distance — is on the [Dip](./dip-azimuth.md) grid but belongs to the same family: **Unlimited** allows any bending; a tolerance forces smoother structure.
 
 ## Global parameters
 
@@ -27,7 +36,7 @@ The grid has one column per MD range (**Split Range** and **Delete Range** above
 | **Depth Resolution** | Vertical grid spacing of the computed structure. Finer resolution costs memory and time. |
 | **MD Interval** | Lateral sampling interval of the computation. Coarser intervals smooth over brief gamma excursions; finer intervals react to them. |
 
-**Reset to Defaults** restores the shipped parameter set; apparent dip and curvature belong to the Dip and Azimuth step and are left as they are.
+**Reset to Defaults** restores the shipped parameter set; apparent dip and curvature belong to the Dip step and are left as they are.
 
 ## Ignored ranges
 

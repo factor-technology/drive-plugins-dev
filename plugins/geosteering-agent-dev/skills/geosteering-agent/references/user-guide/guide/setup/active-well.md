@@ -2,7 +2,15 @@
 
 # Step 2 · Active Well
 
-The second step loads the well being drilled: its survey trajectory and its LWD gamma-ray log, plus an optional well plan. The guided stage first asks whether you have a well plan: on a well still to be drilled, the plan lets Drive lay out the cross section and set the VS azimuth before the first survey arrives. The computation never uses it, so a resteer of a finished well can answer No.
+The second step loads the well being drilled: its survey trajectory and its LWD gamma-ray log, plus an optional well plan.
+
+## Guided questions
+
+- **Do you have a well plan?** On a well still to be drilled, the plan lets Drive lay out the cross section and set the VS azimuth before the first survey arrives. The computation never uses it, so a resteer of a finished well can answer No.
+- **How will this well's survey and gamma log reach Drive?** **I have the files**, **A WITSML server** or **By email**: the well's [data source](#data-sources). The guide then asks for the files, for the server, well, wellbore, survey source and gamma log, or for the well's email address, and waits for the first data. On a well that other projects use, this question is locked: change the source under All active well options.
+- **What coordinate system will you use?** **Subsea (TVDSS)** will ask for the [reference elevation](#the-well); **Below the rig (TVD)** will leave it at 0.
+
+## All active well options
 
 The **Data stored on the well** table has a row each for the **Trajectory**, the **Active Log** and the **Well Plan**: whether it is loaded, a summary, and a delete control. While the well's data source is manual file upload or email, the Trajectory and Active Log rows also have their upload buttons. The last row is the reference elevation.
 

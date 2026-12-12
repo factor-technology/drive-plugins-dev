@@ -7,7 +7,9 @@ Your account page (sidebar → your user name) collects security, integration, a
 ## Security
 
 - **Change Password** — update your password.
-- **Set up Passkey** — register a passkey for passwordless sign-in.
+- **Set up Passkey for Faster Sign-in** — register a passkey, so that you can sign in without a password or a code. See [Signing in](../guide/introduction.md#signing-in).
+
+If you sign in with your work account, the account page shows neither link, because your company manages your sign-in. To change your password or the way you sign in, use your company's account settings.
 
 ## Account links
 
@@ -17,7 +19,7 @@ Your account page (sidebar → your user name) collects security, integration, a
 
 ## Notifications
 
-Drive can alert you when a run flags the wellbore [out of zone or off the target line](../guide/setup/run-job.md#notifications) — the two checkboxes on each project's Run Job step. There is no job-finished notification. The check happens at the end of each run's forward phase, and alerts go out through three channels:
+Drive can alert you when a run flags the wellbore [out of zone or off the target line](../guide/setup/run-job.md#notifications) — the two checkboxes under each project's All run options. There is no job-finished notification. The check happens at the end of each run's forward phase, and alerts go out through three channels:
 
 | Channel | Settings |
 |---|---|

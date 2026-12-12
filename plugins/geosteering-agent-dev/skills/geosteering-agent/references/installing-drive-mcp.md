@@ -45,6 +45,15 @@ the equivalent):
    itself, opens a browser for the user to sign in to Drive and approve the
    permissions, and stores the resulting token. There is no client id, secret,
    or callback URL for the user to configure.
+   The user signs in as on Drive's own sign-in page. A person whose company
+   has set up Factor Drive for sign-in with their work account enters their
+   company email under **Corporate email**, then signs in on the company's
+   own page as they normally do at work. If the page comes back with that
+   box empty, Drive has no company sign-in for that email address, and the
+   person signs in the other way. Anyone else enters their username under
+   **With existing account**, then a passkey or a password (a password also
+   asks for a code from an authenticator app). See the User Guide's
+   introduction (`references/user-guide/guide/introduction.md`, "Signing in").
 3. Tools appear under the connector's name. Permissions can be re-approved
    later by reconnecting — which is the fix when a call is refused for lack of
    a permission scope.

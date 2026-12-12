@@ -9,7 +9,7 @@ It has two parts:
 - **The connector** provides the tools. It is served by Drive itself at your Drive host with `/mcp` appended (for the production service, `https://drive.factor.technology/mcp`). Every host uses it, and it also tells the assistant Drive's conventions when it connects, so the agent behaves sensibly on hosts that have no notion of a skill.
 - **The skill** adds the fuller guidance and the `/geosteering-agent` and `/cross-section-setup` commands. It is delivered as a plugin on Claude hosts and in the ChatGPT desktop app. Other hosts, ChatGPT in a browser among them, do without it; the connector alone is enough.
 
-You do not install anything on your machine, and there is no token to paste. The first use opens your browser to sign in to Drive and approve the permissions, so the agent can do exactly what you can do in the application, on exactly the projects you can see.
+You do not install anything on your machine, and there is no token to paste. The first use opens your browser to sign in to Drive (see [Signing in](./introduction.md#signing-in)) and approve the permissions, so the agent can do exactly what you can do in the application, on exactly the projects you can see.
 
 ## Installing
 

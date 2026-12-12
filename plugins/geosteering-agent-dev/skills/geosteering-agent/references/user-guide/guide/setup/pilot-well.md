@@ -4,6 +4,14 @@
 
 The first stage defines the reference data the computation matches against: one or more pilot wells, each with a vertical gamma-ray log and a set of formation tops.
 
+## Guided questions
+
+- **How many pilot wells will you use?** **One**, when one pilot well describes the geology along the whole lateral, or **More than one**, when the geology changes along it. With more than one, the guide will ask for each later pilot well, the MD where its stretch of the lateral starts, and its tops.
+- **Was this type log measured in a vertical hole?** **Vertical** when the log's depth index is already TVD; **Deviated, and I have its survey** to load the log together with the pilot well's survey; **Deviated, and I don't have its survey** will stop the guide until you find a TVD-indexed copy of the log or its survey, since Drive can't straighten the log without its survey.
+- **Load the type log**, then **Enter the formation tops and mark the Target**, with the grid described under [Formation tops](#formation-tops).
+
+To rename a pilot well, use All pilot well options.
+
 Throughout setup, the right-hand track shows the pilot type log (and, once loaded, the active log) so you can see the effect of your edits immediately.
 
 ## Pilot log ranges

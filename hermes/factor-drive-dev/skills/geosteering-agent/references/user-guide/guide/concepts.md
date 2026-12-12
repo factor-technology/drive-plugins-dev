@@ -22,7 +22,7 @@ Drive works in two depth frames, and the cross section can display three depth a
 - **TVDSS** — true vertical depth subsea, the shared frame of the active well's trajectory and the computed structure. Negative values are below sea level.
 - **TVD** — the active well's own vertical depth, positive down: the active well's reference elevation minus TVDSS.
 
-Pilot wells have no reference elevation. The **Depth Datum (TVDSS)** fit parameter (see [Align Logs](./setup/align-logs.md)) is the bridge between the frames: it is the TVDSS of the pilot's depth zero (TVDSS = datum − TVDTL), which places the type log in the active well's depth frame.
+Pilot wells have no reference elevation. The **Depth Datum (TVDSS)** fit parameter (see [Align](./setup/align-logs.md)) is the bridge between the frames: it is the TVDSS of the pilot's depth zero (TVDSS = datum − TVDTL), which places the type log in the active well's depth frame.
 
 ::: tip Datum elevation
 Enter the active well's reference elevation to work in subsea depths, which line up with regional structure maps and TVDSS-referenced interpretations. Without it (0), depths are measured below the rig (TVD).
@@ -44,11 +44,11 @@ Between adjacent pilots Drive builds an interpolated type log by warping each la
 
 **Apparent dip.** The formation dip as seen in the vertical-section view, expressed in *trajectory-inclination coordinates*: 90° is horizontal, values below 90° dip one way, above 90° the other. This is the directional-drilling convention — not the textbook geology convention. Typical targets in horizontal plays present apparent dips between roughly 70° and 110°.
 
-**Dip prior.** The computation needs an expectation of how the formation dips before it sees any data. You provide it either as **apparent dip** values (piecewise constant, per MD range) or as a **prior structure** — a VS/TVDSS polyline you upload or snapshot from an existing interpretation. The two are peers; choose whichever expresses your geologic knowledge better. See [Dip and Azimuth](./setup/dip-azimuth.md).
+**Dip prior.** The computation needs an expectation of how the formation dips before it sees any data. You provide it either as **apparent dip** values (piecewise constant, per MD range) or as a **prior structure** — a VS/TVDSS polyline you upload or snapshot from an existing interpretation. The two are peers; choose whichever expresses your geologic knowledge better. See [Dip](./setup/dip-azimuth.md).
 
 ## The job
 
-A project is a series of jobs over time, one per data extension. Drive keeps prior job state, so when the well's survey and log grow, a run **extends** the interpretation incrementally from where it left off. **Reset** (on the Run Job step) discards the computed state (keeping your data and settings) so the next run recomputes the whole well; this is required after edits that invalidate prior state, notably changes to fit parameters. See [Run Job](./setup/run-job.md).
+A project is a series of jobs over time, one per data extension. Drive keeps prior job state, so when the well's survey and log grow, a run **extends** the interpretation incrementally from where it left off. **Reset** (on the Run step) discards the computed state (keeping your data and settings) so the next run recomputes the whole well; this is required after edits that invalidate prior state, notably changes to fit parameters. See [Run](./setup/run-job.md).
 
 ## Interpretations
 

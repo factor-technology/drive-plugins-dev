@@ -1,8 +1,16 @@
 <!-- published at /help/guide/setup/align-logs.html on the Drive host -->
 
-# Step 4 · Align Logs
+# Step 4 · Align
 
 Alignment calibrates the mapping between the pilot's type log and the active well's log. The whole interpretation depends on it: an error in the alignment will affect the results computed from it.
+
+## Guided questions
+
+- **Align the logs.** Press **Align the logs** to run the [auto-align](#auto-align) solver. It takes 1 to 3 minutes, and you can go on to Settings while it runs.
+- **Do the logs line up?** Check the log track. **They line up** will keep the alignment. **They don't** will open **Align the logs by hand**: the **Alignment** switch, the three [fit parameters](#fit-parameters) and **First MD to Compute**, then **This alignment looks right**.
+- **Check the later pilot wells** (with more than one pilot well): each later well's Target shift, **GR Offset** and **GR Scale**. Alignment places only the first pilot well; adjust a later well's GR Offset and GR Scale if its gamma reads higher or lower than the well's.
+
+Under All alignment options, the same solver is the **Auto-align Logs** button.
 
 ## Auto-align
 

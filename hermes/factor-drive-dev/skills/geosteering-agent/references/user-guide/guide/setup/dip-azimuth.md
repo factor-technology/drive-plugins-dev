@@ -1,8 +1,23 @@
 <!-- published at /help/guide/setup/dip-azimuth.html on the Drive host -->
 
-# Step 3 · Dip and Azimuth
+# Step 3 · Dip
 
 The computation needs a *prior* — an expectation, before seeing the gamma data, of how the target formation dips along the lateral. This step provides it.
+
+## Guided questions
+
+The guide waits for a survey or a well plan. Before either exists, type the azimuth under All dip options.
+
+- **Set the VS azimuth.** Press **Use** for the value Drive suggests from the well plan or the survey, or type your own value.
+- **How does the target dip along your lateral?**
+  - **Parallel to the lateral** will use the dip of the lateral, from the well plan or the survey. It is offered only when Drive can compute that dip.
+  - **A regional apparent dip I know**: one dip for the whole lateral.
+  - **An expected structure**: load a [prior structure](#prior-structure) file, or copy an interpretation.
+  - **Not sure: start flat (90°)**: a horizontal bed.
+
+  With more than one range, the answer sets only the type of dip, and you will enter the dip for each range in a grid.
+
+The **Curvature** row is under All dip options, or in the guided grid of the Settings stage when settings change along the lateral.
 
 ## VS Azimuth
 
@@ -22,7 +37,7 @@ Piecewise-constant dip per MD range. Enter the dip in the directional-drilling c
 
 The **Apparent Dip & Curvature** grid has one column per MD range. With one range, **Add range to vary laterally** splits it; with several, **Split Range** asks for the MD to split at (the new range copies the settings of the one it splits) and **Delete Range** removes the selected range. A range's **Start MD** can also be edited in the grid; the first range always starts at MD 0. The single-range case — one dip for the whole well — is the common one.
 
-The grid also has a **Curvature** row (° per 100 ft, or per 30 m), which bounds how fast dip may change laterally: **Unlimited**, or a tolerance from 15° down to 3°; see [Job Parameters](./job-parameters.md#per-range-parameters) for the details.
+The grid also has a **Curvature** row (° per 100 ft, or per 30 m), which bounds how fast dip may change laterally: **Unlimited**, or a tolerance from 15° down to 3°; see [Settings](./job-parameters.md#per-range-parameters) for the details.
 
 ### Prior structure
 

@@ -1,14 +1,25 @@
 <!-- published at /help/guide/setup/run-job.html on the Drive host -->
 
-# Step 6 · Run Job
+# Step 6 · Run
 
-The final step configures and launches the computation. It opens on the **Run** box: a readiness message tells you whether the project can run and what, if anything, is missing, with the run buttons and **Automatic runs** under it. The run options, the notifications and autotargeting follow.
+The final step configures and launches the computation.
+
+## Guided questions
+
+- **Run Drive** lists what is still missing, each item linking to its stage, then the executor and **Run**. While faults are on and the project is on the Small executor, it recommends Medium, with **Use Medium**. On a project that has not run yet, on a well receiving WITSML or email data, **Run** becomes **Run and turn on automatic runs** (see [Automatic runs](#automatic-runs)). Once the project has a computed result, the step links to the cross section instead.
+- **Automatic runs**, on a WITSML or email well: the project's switch.
+
+**Extend**, **Reset**, **Reset and Run**, the compute range, the notifications and the other settings below are under All run options.
+
+## All run options
+
+The full panel opens on the **Run** box: a readiness message tells you whether the project can run and what, if anything, is missing, with the run buttons and **Automatic runs** under it. The run options, the notifications and autotargeting follow.
 
 ## Compute range
 
 | Field | Meaning |
 |---|---|
-| **First MD to Compute** | Where the computation starts. Align Logs sets this automatically; otherwise start a little above where the well enters the zone of interest. Set by the interpretation when one is chosen under *Extend existing interpretation*. |
+| **First MD to Compute** | Where the computation starts. Aligning the logs sets this automatically; otherwise start a little above where the well enters the zone of interest. Set by the interpretation when one is chosen under *Extend existing interpretation*. |
 | **Last MD to Compute** | Optional stop point. Typical use: test a parameter change on a short stretch before committing to a whole-well recompute. Disabled while *Compute to last MD in well* is ticked. |
 | **Extrapolate trajectory distance** | Projects the trajectory this far past the last survey so gamma data beyond the last survey still yields a provisional structure ahead of the bit. 0 disables. |
 | **Compute to last MD in well** | Convenience checkbox: always compute to the end of the data. |

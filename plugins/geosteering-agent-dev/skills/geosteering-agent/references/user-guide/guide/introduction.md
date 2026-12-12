@@ -6,13 +6,22 @@ Factor Drive is a geosteering interpretation system. Given a reference ("type") 
 
 Rather than producing a single line on a cross section, the computation produces a full probability distribution of structure-top depth at every measured depth, the most probable structural interpretation, and a set of auto-picked alternative interpretations grouped by how much probability each group has at the bit. See [Understanding the Results](./results.md).
 
+## Signing in
+
+The sign-in page offers two ways in, one for each kind of account:
+
+- **Corporate email** is for people whose company has set up Factor Drive so that they sign in with their work account, the same way they sign in to their other company applications. Enter your company email address and press **Sign in**. Drive will send you to your company's own sign-in page, where you sign in as you normally do at work. Your company's IT department manages that sign-in, so Factor Drive does not keep a separate password for you. If the sign-in page comes back with the **Corporate email** box empty, Factor Drive does not have a company sign-in for that email address. Sign in under **With existing account** instead.
+- **With existing account** is for a person with an individual Factor Drive account. Enter your username and press **Next**, then sign in with your passkey or your password. On the passkey screen, **Use password instead** leads to the password field. A password sign-in will also ask for a code from your authenticator app.
+
+If you have an individual account, we encourage you to set up a passkey. It is the recommended way to sign in: faster than a password and a code, and safer, because a passkey cannot be guessed and works only on the real Factor Drive sign-in page. On your [account page](../admin/account.md) (sidebar → your user name), choose **Set up Passkey for Faster Sign-in** and follow the steps. After that, your username and the passkey will be enough to sign in.
+
 ## How the application is organized
 
 Factor Drive opens on the **Projects** page, a list of the projects you can see. A project is an interpretation of an active well, and several projects can share a well. From a project's row you open the project itself, which has four tabs:
 
 | Tab | Purpose |
 |---|---|
-| **Setup** | Guided Setup: six stages that ask a question each and collect that area's files and settings under it. Under its title, every stage has an All options link to the full panel. A control above the list of stages opens every stage that way. |
+| **Setup** | Guided Setup: six stages that ask a question at a time and collect that area's files and settings under it. Under its title, every stage has a link to its full panel, such as **All pilot well options**. The **Guided \| All options** control above the list of stages switches every stage between the questions and the full panels. |
 | **Profile** | The interactive cross section — the main working view for reading computed interpretations and drawing manual ones. |
 | **Background** | Upload and register a background (for example seismic) image behind the cross section. |
 | **Inventory** | Browse and download the project's data objects: logs, trajectories, interpretations, the latest job file and log. |
