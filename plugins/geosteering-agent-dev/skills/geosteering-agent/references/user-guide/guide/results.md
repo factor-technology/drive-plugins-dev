@@ -31,21 +31,23 @@ The MPE is the computation's own answer. If you prefer one of the alternatives, 
 1. **Compare it with the MPE.** On the Profile tab, open **Interpretations**. Under **Computed**, check the **MPE** row and the row of the horizon you are considering, so that both are drawn on the cross section. Hovering a row previews its horizon. To see how well a horizon fits the logs, choose its radio button: the formation bands, the correlations and the traces will hang on it. The radio button changes only the display, and the computation does not follow it.
 2. **Note its name.** Each auto-picked horizon has a name such as **Auto 004**. Each run numbers its horizons afresh, so a name identifies a horizon only until the next run. If the **Computed** header says **stale**, the picks come from an earlier run. Wait for the latest run's picks, which usually appear 10 to 40 seconds after the run finishes.
 3. **Choose it on the Run step.** On the Setup tab, open stage 6, **Run**, and choose **All run options**. In the **Extend existing interpretation** list, choose the name under **Auto-picked horizons**. Drive will not save anything until you press **Reset** or **Reset and Run**. The note under the list says *Reset and Run will apply this choice*, and **Extend** is disabled.
-4. **Press Reset and Run.** Drive will save a copy of the horizon as a manual interpretation named after it, for example Auto 004 copy. It will then discard the computed results and recompute the whole well, which can take from minutes to hours. The computation will keep the formation top close to the copy, and Drive will loosen the parameter ranges from **First MD to Compute** to the copy's last point. [Run](./setup/run-job.md#other-settings) describes the ranges.
-5. **Extend as new data arrives.** Once the run has started, the Run step will say *The computation follows Auto 004 copy from MD … to MD …*. From then on, **Extend** and [Automatic runs](./setup/run-job.md#automatic-runs) will grow the interpretation from that horizon as new data arrives. You will not need to choose it again. The MPE will stay close to the copy along its length and continue from its end.
+4. **Press Reset and Run.** Drive will save a copy of the horizon as a manual interpretation named after it, for example Auto 004 copy. It will then discard the computed results and start the new run at the copy's last point, at its depth. The cross section will show the copy up to that point, and the new MPE and marginals past it. The run needs gamma and survey data past that point. If the well has no such data yet, Drive will keep the choice and will not start the run. With Automatic runs on, the run will start by itself when new data arrives; otherwise press **Run** once it has.
+5. **Extend as new data arrives.** Once the run has started, the Run step will say *The computation follows Auto 004 copy to MD … and continues from there*. From then on, **Extend** and [Automatic runs](./setup/run-job.md#automatic-runs) will grow the interpretation from that horizon as new data arrives. You will not need to choose it again.
 
 Each run still auto-picks new alternatives, with new names. On the Profile tab, the radio button, when it is on an auto-picked horizon, moves to the lead horizon of the new run's P1 after each run, whatever the computation follows. To see the horizon the computation follows, check its copy under **Manual**.
 
 To change your mind:
 
-- **Follow another horizon.** Choose its name in the list and press **Reset and Run** again. The whole well will be recomputed.
-- **Go back to an ordinary computation.** Press **Stop following** on the Run step, then **Reset and Run**. The range Drive loosened will keep its loose settings until you change them.
+- **Follow another horizon.** Choose its name in the list and press **Reset and Run** again.
+- **Go back to an ordinary computation.** Press **Stop following** on the Run step, then **Reset and Run**. The whole well will be recomputed.
 
 **When the list does not offer the horizon.** The list offers auto-picked horizons only while the project has computed results, not after a **Reset**, and only the latest run's horizons. A choice you have not applied will be dropped when you reload the page, or when a newer run replaces the auto-picked horizons; note the new name and choose again. A run will have no auto-picked horizons while any parameter range has **Expected faults** above 0, because the picker traces one continuous structure. In that case, draw a manual interpretation along the structure you prefer, starting at or before **First MD to Compute**, and choose it in the same list.
 
 ## Marginals
 
 The **marginals** (Profile → Marginals) show, at each MD, the full probability distribution of the structure-top depth — displayed as a color field or as wavelets. Sharp, narrow marginals mean the data pins the structure down; broad or multi-lobed marginals mean uncertainty, and their shape tells you what kind.
+
+A run that follows an interpretation has no marginals before the interpretation's end, and narrow ones just past it, because choosing the interpretation states that the depth at its end is known.
 
 One caution: marginals are per-depth-station distributions. They tell you where the top may be *at each MD*, but not how those depths connect laterally — connectivity is what the MPE and the alternatives express.
 
