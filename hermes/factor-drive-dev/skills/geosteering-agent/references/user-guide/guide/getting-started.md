@@ -47,7 +47,7 @@ In [Setup step 4](./setup/align-logs.md), press **Align the logs** (**Auto-align
 
 ## 7 · Run
 
-In [Setup step 6](./setup/run-job.md), check the readiness message above the buttons, then press **Run**. Drive will open the Profile tab and show progress in the tab bar. When the job finishes, the computed interpretation will appear on the cross section.
+In [Setup step 6](./setup/run-job.md), press **Run**. If something is missing, a message above the buttons will say what. Drive will open the Profile tab and show progress in the tab bar. When the job finishes, the computed interpretation will appear on the cross section.
 
 ## 8 · Read the results
 
