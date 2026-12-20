@@ -72,8 +72,6 @@ Two notes worth knowing:
   permissions. A call outside the granted set is refused with a scope error
   naming what it needs. The user can reconnect and check the permissions the
   sign-in page lists.
-- **Prompts.** The host asks the user before a tool that changes or deletes
-  data. Leave those prompts on; Drive has no undo for deletes.
 
 ## What the catalog includes
 

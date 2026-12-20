@@ -10,7 +10,7 @@
     {
       "name": "geosteering-agent-dev",
       "source": "./plugins/geosteering-agent-dev",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "description": "INTERNAL (the dev backend) — not for customers. Factor Drive geosteering copilot — the interpretation skill, the cross-section scene-setup skill, and the Drive tool connector (the dev backend). Reads your Drive projects, wells, logs and job results. Creates and changes projects, surveys, logs, alignment, dip, faults and job parameters. Runs, reruns and resets jobs. Can permanently delete projects and clear well data.",
       "author": {
         "name": "Factor Technology",

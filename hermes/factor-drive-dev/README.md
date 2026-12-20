@@ -96,7 +96,7 @@ page lists the permissions Hermes requests, and you choose **Allow** or **Deny**
 | `drive:projects.read` | Read your projects: wells, logs, interpretations, settings |
 | `drive:jobs.read` | Read job status and results |
 | `drive:projects.write` | Change projects and upload data |
-| `drive:jobs.run` | Start runs and alignments, which use GPU time and can be billable |
+| `drive:jobs.run` | Start runs and alignments, which use GPU time |
 | `drive:project.admin` | Delete projects and data, reset jobs, overwrite the alignment fit |
 | `offline_access` | Stay signed in between sessions, renewable for 30 days |
 
@@ -156,5 +156,5 @@ so it can sit alongside the production plugin. Don't hand it to a customer.
 
 ---
 
-`factor-drive-dev` 1.0.2 · connector `https://drive-app-dev.factor.technology/mcp` ·
+`factor-drive-dev` 1.0.4 · connector `https://drive-app-dev.factor.technology/mcp` ·
 built from the drive-app monorepo with `yarn workspace agent build:plugin`.

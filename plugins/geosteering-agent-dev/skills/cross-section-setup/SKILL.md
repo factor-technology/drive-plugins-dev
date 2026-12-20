@@ -46,9 +46,10 @@ But because it's SVG, the scene is also **fully queryable with
 positions. Anything numeric you'd otherwise squint at, measure instead. See
 "Measure, don't guess" below.
 
-Mechanics for every control on all nine panes and both track dialogs are in
-`references/panes.md` — read it before your first pane edit. If the user
-wants a saved or cropped image, read `references/capture.md`.
+Mechanics for every menu pane, the Time Travel slider and both track
+dialogs are in `references/panes.md` — read it before your first pane
+edit. If the user wants a saved or cropped image, read
+`references/capture.md`.
 
 ## Step 0 — learn the project before touching the browser
 
@@ -107,6 +108,15 @@ These are specific to this app and each one has bitten someone:
   close it, and Escape does not either. Clicking a different menu item
   switches panes. Close the pane before judging framing, and before any
   capture.
+- **Check which run is on screen.** The scene can show an earlier run's
+  results. The **Time Travel** menu item says so in blue, as in `Time
+  Travel: run 32 of 35`, even with its slider hidden. Unless the user asked
+  for that run, reload the page, which goes back to the current result,
+  before you frame anything: a tidy picture of an old result passes for the
+  current one. If they did ask for it, say in your reply which run the
+  picture shows. `returned to run …` is different: there the earlier run is
+  the project's current result. Never press the slider's Return or Restore
+  buttons, which change the project.
 - **Numeric values are click-to-edit.** Click the number itself (e.g. the
   Zoom pane's V EXAGGERATION "8.0"): it becomes a focused input with
   the value selected. Type a new value; Enter or Tab commits and moves to
@@ -387,7 +397,8 @@ Look at the last screenshot and ask:
   than being clipped flush or stranded in empty grey?
 - Are annotation boxes (survey stations, dip labels) piling into an
   unreadable heap?
-- Is any menu pane or dialog still open?
+- Is any menu pane or dialog still open, or the Time Travel slider?
+- Does the Time Travel menu item name a run the user did not ask for?
 
 If the user asked for a saved or cropped image, capture per
 `references/capture.md`. Delivery beyond a saved file — email, slides,

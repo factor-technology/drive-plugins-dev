@@ -3,9 +3,11 @@
 Every control on the Profile tab's menu panes and log-track dialogs, with
 what it does and when to touch it. Panes open from the menu strip (Scene,
 Components, Zoom, Target, Marginals, Interpretations, Formations, Traces,
-Derived, Help) as white cards over the top-left of the scene. Only one pane
-opens at a time; the same menu item closes it. Checkbox/radio labels below
-match the UI exactly. Greyed = the underlying data doesn't exist.
+Derived, Help) as white cards over the top-left of the scene. Only one
+pane opens at a time; the same menu item closes it. **Time Travel** is the
+exception: it opens a row between the menu strip and the scene, not a
+card. Checkbox/radio labels below match the UI exactly. Greyed = the
+underlying data doesn't exist.
 
 ## Scene
 
@@ -213,6 +215,38 @@ the statistic, replacing the type log, reset-and-run, verification) is the
 geosteering-agent skill's `derived-log` reference (read it with
 `read_skill_reference`) — read that rather than improvising from this pane
 summary.
+
+## Time Travel
+
+A slider over the project's finished runs. It shows the cross section as it
+was after an earlier run: that run's marginals, computed structure and
+auto-picked horizons, over the current survey and logs. Looking changes
+nothing in the project.
+
+- **The menu item is the thing to check.** A plain `Time Travel` means the
+  scene is the project as it is now. `Time Travel: run 32 of 35`, in blue,
+  means an earlier run is on screen (runs count from the oldest), and it
+  stays on screen when the slider is hidden. `Time Travel: returned to run
+  20 of 35` means the project itself was put back to that run, so that run IS
+  its current result: frame it as usual, and tell the user.
+- **Ticks**: one per finished run, oldest on the left, evenly spaced whatever
+  the time between runs; a taller tick is the first run after a reset. The
+  blue tick is the run on screen. Pointing at the track names the nearest run
+  (date, time, MD); a click shows it. The arrow buttons at the two ends step
+  one run back or forward, and are the precise way to move.
+- **Loading**: after a change of run the old scene dims under a spinner until
+  the new one is drawn, which can take many seconds. Wait for it before judging
+  or capturing.
+- **Back to the current result**: reload the page. The run on screen is not
+  saved with the scene. (The last tick is the newest run, which on a returned
+  project is not the current result.)
+- The slider is off while picking is on.
+- **Parameters** — a read-only dialog of what the run was computed with.
+- **Return to this run**, **Restore parameters and reset**, **Return to the
+  latest** — these change the project for everyone who uses it. Never without
+  explicit instruction.
+- The row pushes the scene down while it is open. The same menu item hides
+  it, and so does a click anywhere outside it.
 
 ## Help
 
