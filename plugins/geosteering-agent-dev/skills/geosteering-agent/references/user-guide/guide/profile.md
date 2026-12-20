@@ -83,6 +83,29 @@ A floating edit bar on the cross section mirrors these: **Manual mode**, **Pick*
 
 Undo/redo (Ctrl/⌘+Z, Ctrl/⌘+Shift+Z) applies to interpretation and target-line edits. A warning appears when the target line has changed elsewhere — another tab, or an automatic update — since you loaded it.
 
+## Time travel
+
+Once the project has a finished run, the Profile shows a time travel bar along its top, between the notices and the cross section. Its slider moves over the project's finished runs, oldest on the left. The handle starts on the run the project shows now, which is the newest run unless the project was returned to an earlier one; the later runs then stay to its right until a run starts. Beside the slider are the date and time of the run on screen and the MD it reached, and the handle's tooltip shows the same while you drag. Dots on the track mark the resets. The arrow buttons on either side of the slider step one run back or forward. When the project was reset and has not run since, the label at the right-hand end says *Now: no results since the project was reset*.
+
+Move the slider to show the cross section as it was after an earlier run. The cross section loads when you release the handle. It shows that run's marginals, MPE and auto-picked horizons over the well's current survey and logs, and Interpretations → Computed lists that run's horizons. The pilot wells, the target line and the manual interpretations are shown as they are now, and you can edit them as usual. Looking does not change the project and needs only Read access. The slider is off while picking is on, because showing another run would end picking. Drive does not save the run on screen with your view or in a share link, so opening the project again shows it as it is.
+
+**Parameters** opens the parameters the run was computed with, read-only: its computation settings, its parameter ranges, and each pilot well's start MD, alignment and markers. The button is disabled for a run made before Drive began recording each run's parameters.
+
+With Write access to the project, **Return to this run** returns the project to the run on screen, after you confirm. The project will go back to the run's parameters: its computation settings, parameter ranges, pilot wells' start MDs, alignment and markers, prior structure, and the interpretation the computation followed. It will also go back to the run's saved computation, so the cross section will show that run's results and the next run will continue from that run instead of starting again. The well's survey and log will not go back, and neither will the manual interpretations or the target line. The page reloads after the return, and the bar then says which run the project was returned to.
+
+The next run will start from the returned run, on the well's latest survey and log, and will compute only past it. When that run starts, it will discard the later runs: they will leave the slider, and the project will not be able to return to them. Until then, a later run's tooltip on the slider says *will be discarded when a run starts*, and you can go forward again: move to a later run and press **Return to this run**. **Return to the latest** puts the project back the way it was before it was first returned to an earlier run, and is never refused.
+
+With [Automatic runs](./setup/run-job.md#automatic-runs) on, a run will start from the returned run at the next delivery from the well, whether or not the well grew, because the well already reaches past that run. The confirmation says so. Going forward again will then be possible for minutes only. Drive does not turn Automatic runs off for a return. To have time to look before a run starts, turn them off first; the project will not follow the well until you turn them on again.
+
+**Return to this run** says **Restore parameters and reset** instead when the run's saved computation cannot be used: the well's survey or log was corrected after the run, so the saved computation no longer fits the well, or Drive no longer keeps it. Drive keeps the saved computation only for the runs since the last few resets. The button's tooltip says which applies. After you confirm, it will write the run's parameters into the project and reset the project. The next run will start again from **First MD to Compute**, or from the end of the interpretation the computation follows.
+
+**Return to this run** is disabled, and its tooltip says why, when:
+
+- The run was made before Drive began recording each run's parameters.
+- A pilot well was added or removed, or a pilot log replaced, after the run. Drive does not keep earlier pilot logs, so set the run's parameters by hand in Setup instead, as the **Parameters** dialog shows them.
+- A run is in progress or starting. Return when it finishes.
+- A run was stopped in the last 10 minutes and may still be saving its computation. Try again in a few minutes.
+
 ## Keyboard shortcuts
 
 | Keys | Action |

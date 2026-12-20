@@ -48,7 +48,7 @@ Between adjacent pilots Drive builds an interpolated type log by warping each la
 
 ## The job
 
-A project is a series of jobs over time, one per data extension. Drive keeps prior job state, so when the well's survey and log grow, a run **extends** the interpretation incrementally from where it left off. **Reset** (on the Run step) discards the computed state (keeping your data and settings) so the next run recomputes the whole well; this is required after edits that invalidate prior state, notably changes to fit parameters. See [Run](./setup/run-job.md).
+A project is a series of jobs over time, one per data extension. Drive keeps prior job state, so when the well's survey and log grow, a run **extends** the interpretation incrementally from where it left off. **Reset** (on the Run step) clears the project's computed results (keeping your data and settings) so the next run recomputes the whole well; this is required after edits that invalidate prior state, notably changes to fit parameters. The earlier runs stay on the Profile's [time travel](./profile.md#time-travel) bar, and the project can return to one of them while Drive keeps that run's saved computation. See [Run](./setup/run-job.md).
 
 ## Interpretations
 
