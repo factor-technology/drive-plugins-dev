@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "factor-drive-dev",
-  "version": "1.0.1",
-  "description": "Factor Drive geosteering copilot for Hermes (the dev backend): the geosteering skill plus a remote OAuth connector to your Factor Drive projects. Read job results, and set up, tune and run Drive projects.",
+  "version": "1.0.2",
+  "description": "Factor Drive geosteering copilot for Hermes (the dev backend): the geosteering skill plus a remote OAuth connector to your Factor Drive projects. Reads your Drive projects, wells, logs and job results. Creates and changes projects, surveys, logs, alignment, dip, faults and job parameters. Runs, reruns and resets jobs. Can permanently delete projects and clear well data.",
   "author": {
     "name": "Factor Technology",
     "email": "support@factor.technology",

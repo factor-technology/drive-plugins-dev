@@ -9,7 +9,7 @@ It has two parts:
 - **The connector** provides the tools. It is served by Drive itself at your Drive host with `/mcp` appended (for the production service, `https://drive.factor.technology/mcp`). Every host uses it, and it also tells the assistant Drive's conventions when it connects, so the agent behaves sensibly on hosts that have no notion of a skill.
 - **The skill** adds the fuller guidance and the `/geosteering-agent` and `/cross-section-setup` commands. It is delivered as a plugin on Claude hosts and in the ChatGPT desktop app. Other hosts, ChatGPT in a browser among them, do without it; the connector alone is enough.
 
-You do not install anything on your machine, and there is no token to paste. The first use opens your browser to sign in to Drive (see [Signing in](./introduction.md#signing-in)) and approve the permissions, so the agent can do exactly what you can do in the application, on exactly the projects you can see.
+You do not install anything on your machine, and there is no token to paste. The first use opens your browser to sign in to Drive (see [Signing in](./introduction.md#signing-in)) on a page that lists the permissions requested. The agent then works as your Drive user, on the projects you can already open.
 
 ## Installing
 
@@ -23,7 +23,7 @@ On Claude for Teams or Enterprise, an organization owner may first have to enabl
 
 If you installed the agent earlier from the `factor-technology/drive-plugins` marketplace or added `factor-drive` as a custom connector, remove those once the directory version is connected, so the tools do not appear twice.
 
-Optionally, on the factor-drive connector set its two tool-permission groups — **Read-only tools** and **Write/delete tools** — from *Needs approval* to *Always allow*, so Claude does not pause before each Drive operation.
+Claude asks before it runs a Drive tool that changes or deletes data, unless you have changed that setting. Read each prompt before you answer it: the agent can delete projects and well data, and Drive has no undo for that.
 
 ### ChatGPT
 
@@ -74,6 +74,6 @@ Ask in plain language — *list my three most recent Factor Drive projects and t
 
 The agent reports a run in a sentence or two plus a link to the project's cross section, which shows the marginals better than prose. Edits that invalidate computed state — fit parameters, for example — are advisory: the agent explains the reset they cause and asks before applying them.
 
-Tools are grouped into read, write, run, and admin permissions. A call outside what you approved is refused with a message that says which permission is missing; reconnect the connector and approve the fuller set.
+Tools are grouped into read, write, run, and admin permissions. A call that needs a permission you have not granted is refused with a message that says which one is missing. Reconnect the connector, and check the permissions the sign-in page lists before you allow them.
 
 If every call fails as unauthorized, the sign-in expired or was revoked: reconnect the connector in the host's settings. There is no token to refresh by hand.

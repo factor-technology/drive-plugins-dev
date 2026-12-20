@@ -6,8 +6,8 @@ Drive server itself — there is **nothing to install on the user's machine and
 no token to paste**. There are **two ways to get it**:
 
 - **The plugin** (§1) — the connector and this skill in one installable file.
-  The setup below is already done; the user installs one file and approves
-  Factor Drive on the first tool call.
+  The setup below is already done; the user installs one file and signs in
+  to Factor Drive on the first tool call.
 - **The connector on its own** (§2) — the user adds a custom connector in their
   host's settings. Same catalog, same authorization flow; use this when the
   host takes connectors but not plugins, or when the skill arrived separately.
@@ -42,8 +42,8 @@ the equivalent):
 2. The host discovers the rest on its own: the unauthenticated first call
    returns a challenge pointing at the site's protected-resource metadata
    (RFC 9728), which names the authorization server. The host registers
-   itself, opens a browser for the user to sign in to Drive and approve the
-   permissions, and stores the resulting token. There is no client id, secret,
+   itself, opens a browser for the user to sign in to Drive, where a page
+   lists the permissions requested, and stores the resulting token. There is no client id, secret,
    or callback URL for the user to configure.
    The user signs in as on Drive's own sign-in page. A person whose company
    has set up Factor Drive for sign-in with their work account enters their
@@ -54,9 +54,8 @@ the equivalent):
    **With existing account**, then a passkey or a password (a password also
    asks for a code from an authenticator app). See the User Guide's
    introduction (`references/user-guide/guide/introduction.md`, "Signing in").
-3. Tools appear under the connector's name. Permissions can be re-approved
-   later by reconnecting — which is the fix when a call is refused for lack of
-   a permission scope.
+3. Tools appear under the connector's name. If a call is refused for lack of a
+   permission scope, reconnecting shows the permissions page again.
 
 The authorization is the user's own Drive login, so the tools inherit exactly
 that user's permissions on each project and on each well. Drive's middleware
@@ -71,8 +70,10 @@ Two notes worth knowing:
   error; the fix is an admin allowlisting the Drive domain for code execution.
 - **Permission scopes.** Tools are grouped into read / write / run / admin
   permissions. A call outside the granted set is refused with a scope error
-  naming what it needs — self-serviceable by reconnecting and approving the
-  fuller set, not a support case.
+  naming what it needs. The user can reconnect and check the permissions the
+  sign-in page lists.
+- **Prompts.** The host asks the user before a tool that changes or deletes
+  data. Leave those prompts on; Drive has no undo for deletes.
 
 ## What the catalog includes
 
@@ -111,7 +112,7 @@ every user, so it has no filesystem readers and no raw HTTP escape hatch:
 - **Every call unauthorized** — the authorization expired or was revoked.
   Reconnect in the host's connector settings; there is no token file to edit.
 - **A call refused naming a permission** — the granted scopes don't cover it.
-  Reconnect and approve the fuller set.
+  Reconnect, and have the user check the permissions the sign-in page lists.
 - **Subset of tools 4xx** — the user's permissions on the project, or on its
   well, don't cover the operation. The tool returns
   `{"error": true, "status": 403, ...}` rather than crash.

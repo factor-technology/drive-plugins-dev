@@ -1,8 +1,8 @@
 {
   "name": "geosteering-agent-dev",
   "displayName": "Factor Drive Geosteering (dev)",
-  "version": "1.0.1",
-  "description": "Factor Drive geosteering copilot — the interpretation skill, the cross-section scene-setup skill, and the Drive tool connector (the dev backend). Project setup, pilot/active logs, alignment, dip & faults, job runs, and WITSML.",
+  "version": "1.0.2",
+  "description": "Factor Drive geosteering copilot — the interpretation skill, the cross-section scene-setup skill, and the Drive tool connector (the dev backend). Reads your Drive projects, wells, logs and job results. Creates and changes projects, surveys, logs, alignment, dip, faults and job parameters. Runs, reruns and resets jobs. Can permanently delete projects and clear well data.",
   "author": {
     "name": "Factor Technology",
     "email": "support@factor.technology",

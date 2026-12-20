@@ -11,7 +11,7 @@ you sign in to Drive the first time a tool runs.
 | --- | --- |
 | `geosteering-agent-dev` | https://drive-app-dev.factor.technology |
 
-Current release: **1.0.1**.
+Current release: **1.0.2**.
 
 ## Install
 
@@ -25,9 +25,20 @@ from the list.
     /plugin install geosteering-agent-dev@factor-drive-dev
 
 Then ask for something in Drive — *"list my Factor Drive projects"* will do. A
-browser window opens the first time: sign in and approve the permissions. Every
+browser window opens the first time, for you to sign in to Factor Drive. The page
+lists the permissions requested before you choose **Allow** or **Deny**. Every
 call runs as **your** Drive user and reaches only the projects you can already
 open.
+
+## What it can do in your Drive account
+
+Reads your Drive projects, wells, logs and job results. Creates and changes projects, surveys, logs, alignment, dip, faults and job parameters. Runs, reruns and resets jobs. Can permanently delete projects and clear well data.
+
+Drive has no undo for deletes. Claude asks you before it runs a tool that changes
+or deletes data, unless you have changed that setting. Each plugin's README lists
+the tools that delete data, what the sign-in grants and what is sent where:
+
+- [`geosteering-agent-dev`](plugins/geosteering-agent-dev/README.md)
 
 ## Staying up to date
 
@@ -59,10 +70,10 @@ mid-session. Without auto-update, run `/plugin` and update by hand.
 
 ## What it can't do
 
-It works through the Drive server, so it cannot read files on your own
-computer: point it at a LAS or survey file on disk and it will ask you to
-upload it instead. Alignment and WITSML refreshes run in the background and are
-polled rather than waited on.
+The Drive tools run on the Drive server, so they cannot open a file on your
+computer by its path. The file has to be attached or uploaded first.
+Alignment and WITSML refreshes run in the background and are polled rather than
+waited on.
 
 ## Hermes Agent
 
