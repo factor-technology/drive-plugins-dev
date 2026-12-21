@@ -19,7 +19,7 @@ the assistant under your Drive sign-in. No package contains that text.
 ## Claude
 
 The Factor Drive plugin for Claude is retired. In Claude, add the Factor Drive
-connector from [Claude's connector directory](https://claude.ai/customize/connectors/id/factor-drive). If you
+connector from [Claude's connector directory](https://claude.ai/directory/connectors/factor-drive). If you
 added the Factor Drive plugin or this marketplace, remove them, so the tools
 will not appear twice.
 
