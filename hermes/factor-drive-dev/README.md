@@ -7,12 +7,9 @@ UI.
 
 ## What you get
 
-- **The geosteering skill**: how to read job results (marginals, the MPE, the
-  auto-picked horizons, whether the well is in the target), set a project up
-  (pilot wells, type logs, markers, alignment, dip, faults), and tune a run.
-- **The Factor Drive connector**: the actions you would otherwise take in the
-  Drive web UI. List and read projects and results, upload logs and surveys,
-  edit job parameters, and run, rerun, or reset jobs.
+The Factor Drive connector: the actions you would otherwise take in the Drive
+web UI. List and read projects and results, upload logs and surveys, edit job
+parameters, and run, rerun, or reset jobs.
 
 ## Requirements
 
@@ -122,9 +119,9 @@ is why the install sets it again.
 - **Every tool call goes to `https://drive-app-dev.factor.technology/mcp`**,
   operated by Factor Technology. The Drive server logs each call: who made it,
   which tool, when, and whether it succeeded.
-- **The skill reads its guidance from that same connector** (its
-  `read_skill_reference` tool), so the guidance always matches the tools Drive
-  serves.
+- **The connector also returns Factor Drive's geosteering skill and the User
+  Guide to Hermes** when a task calls for them, under your Drive sign-in. No
+  package contains that text.
 - **Large LAS files go from your machine to the Drive host, over HTTPS.** The
   connector's `create_upload` tool returns a single-use upload address, and
   Hermes sends the file with a terminal command.
@@ -138,9 +135,8 @@ is why the install sets it again.
 
 The Drive tools run on the Drive server, so they can't read files on your
 computer on their own; a file has to be uploaded first. Alignment and WITSML
-refreshes run in the background and are polled rather than waited on. This
-package leaves out Drive's cross-section scene-setup skill, which needs Claude's
-browser tools. The steering decision stays with the geologist.
+refreshes run in the background and are polled rather than waited on. The
+steering decision stays with the geologist.
 
 ## Privacy, terms and support
 
@@ -156,5 +152,5 @@ so it can sit alongside the production plugin. Don't hand it to a customer.
 
 ---
 
-`factor-drive-dev` 1.0.4 · connector `https://drive-app-dev.factor.technology/mcp` ·
+`factor-drive-dev` 1.1.0 · connector `https://drive-app-dev.factor.technology/mcp` ·
 built from the drive-app monorepo with `yarn workspace agent build:plugin`.
