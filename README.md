@@ -8,7 +8,7 @@ data.
 
 - [`hermes/factor-drive-dev/`](hermes/factor-drive-dev/README.md) connects to https://drive-app-dev.factor.technology
 
-Current release: **1.1.0**.
+Current release: **1.1.1**.
 
 Each package's README has its install steps. Hermes's catalog pins a commit of
 this repo.

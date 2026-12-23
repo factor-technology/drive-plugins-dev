@@ -152,5 +152,5 @@ so it can sit alongside the production plugin. Don't hand it to a customer.
 
 ---
 
-`factor-drive-dev` 1.1.0 · connector `https://drive-app-dev.factor.technology/mcp` ·
+`factor-drive-dev` 1.1.1 · connector `https://drive-app-dev.factor.technology/mcp` ·
 built from the drive-app monorepo with `yarn workspace agent build:plugin`.
